@@ -1,1 +1,19 @@
-<!doctype html><html lang=zh><meta charset=utf-8><title>我的第一个网页</title><body style='font-family:sans-serif;text-align:center;padding:60px'><h1>接通了！</h1><p>这是 Muse 帮我发布的第一个网页工具，2026-12-28。</p></body></html>
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PPT生成器</title>
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<style>body{font-family:sans-serif;margin:20px}input,textarea{width:100%;padding:12px;margin:8px 0;font-size:16px;box-sizing:border-box}button{width:100%;padding:16px;font-size:18px;background:#2563eb;color:#fff;border:0;border-radius:10px}</style></head>
+<body><h2>PPT生成器</h2><p>填标题和内容，一键下载PPT文件。</p>
+<input id="t" placeholder="标题，比如：我的年终总结">
+<textarea id="c" rows="10" placeholder="每行一页，格式：小标题|内容"></textarea>
+<button onclick="make()">生成PPT并下载</button>
+<script>
+async function make(){
+ const pptx=new PptxGenJS();
+ let s=pptx.addSlide(); s.addText(document.getElementById('t').value||'未命名',{x:0.5,y:2,w:9,fontSize:36,bold:true,align:'center'});
+ document.getElementById('c').value.split('\n').filter(x=>x.trim()).forEach(line=>{
+  let [a,b]=line.split('|'); let sl=pptx.addSlide();
+  sl.addText(a||'',{x:0.5,y:0.4,w:9,fontSize:28,bold:true});
+  sl.addText(b||'',{x:0.5,y:1.4,w:9,h:4,fontSize:20});
+ });
+ await pptx.writeFile({fileName:(document.getElementById('t').value||'ppt')+'.pptx'});
+}
+</script></body></html>
